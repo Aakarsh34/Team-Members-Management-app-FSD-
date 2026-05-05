@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { Link } from "react-router-dom";
+import api from "../api";
 
 const initialState = {
   name: "",
@@ -19,6 +19,8 @@ function AddMemberPage() {
   const [formData, setFormData] = useState(initialState);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fileLabel, setFileLabel] = useState("Browse... No file selected");
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
 
   const handleChange = (event) => {
     const { name, value, files } = event.target;
@@ -41,9 +43,12 @@ function AddMemberPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setMessage("");
+    setMessageType("");
 
     if (!formData.name.trim()) {
-      alert("Name field must not be empty");
+      setMessage("Name field must not be empty.");
+      setMessageType("error");
       return;
     }
 
@@ -65,18 +70,20 @@ function AddMemberPage() {
         payload.append("image", formData.image);
       }
 
-      await axios.post("http://localhost:5000/members", payload, {
+      await api.post("/members", payload, {
         headers: {
           "Content-Type": "multipart/form-data"
         }
       });
 
-      alert("Member added successfully!");
+      setMessage("Member added successfully.");
+      setMessageType("success");
       event.target.reset();
       setFormData(initialState);
       setFileLabel("Browse... No file selected");
     } catch (error) {
-      alert("Failed to add member");
+      setMessage(error.response?.data?.message || "Failed to add member.");
+      setMessageType("error");
     } finally {
       setIsSubmitting(false);
     }
@@ -94,6 +101,12 @@ function AddMemberPage() {
         <div className="page-heading center-heading">
           <h2>Add Team Member</h2>
         </div>
+
+        {message ? (
+          <p className={`form-message ${messageType === "success" ? "success-text" : "error-text"}`}>
+            {message}
+          </p>
+        ) : null}
 
         <form className="member-form" onSubmit={handleSubmit}>
           <div className="form-grid">

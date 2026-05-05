@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import axios from "axios";
 import { Link, useParams } from "react-router-dom";
+import api, { uploadUrl } from "../api";
 
 function MemberDetailsPage() {
   const { id } = useParams();
@@ -11,7 +11,7 @@ function MemberDetailsPage() {
   useEffect(() => {
     const fetchMember = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/members/${id}`);
+        const response = await api.get(`/members/${id}`);
         setMember(response.data);
       } catch (err) {
         setError("Failed to fetch member details");
@@ -59,7 +59,7 @@ function MemberDetailsPage() {
       <div className="details-card centered-details-card">
         {member.image ? (
           <img
-            src={`http://localhost:5000/uploads/${member.image}`}
+            src={uploadUrl(member.image)}
             alt={member.name}
             className="details-image"
           />

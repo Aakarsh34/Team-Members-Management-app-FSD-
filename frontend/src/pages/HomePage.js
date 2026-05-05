@@ -6,9 +6,9 @@ function HomePage() {
     <div className="home-page">
       <div className="home-overlay"></div>
       <div className="home-content">
-        <div className="home-banner">TEAM BLUE</div>
-        <h1>TEAM BLUE</h1>
-        <p className="home-subtitle">Welcome to the BLUE Team Management</p>
+        <div className="home-banner">CAMPUS CREW</div>
+        <h1>Campus Crew Hub</h1>
+        <p className="home-subtitle">Organize student profiles, projects, and achievements in one place</p>
 
         <div className="manage-box">
           <h2>Manage Team</h2>
